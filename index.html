@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff5f9e,#ffc371);
+  font-family:'Baloo 2', cursive;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  width:340px;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  animation:pop 1s ease;
+}
+
+img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:10px;
+  transition:opacity 0.5s;
+}
+
+h1{ color:#ff2f68; margin:5px 0;}
+p{ color:#444; }
+
+.buttons{
+  display:flex;
+  justify-content:space-around;
+  margin-top:15px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{ background:#ff2f68; color:white;}
+#no{ background:#ddd; position:relative; }
+
+.heart{
+  position:absolute;
+  color:#ff2f68;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0);opacity:1;}
+  to{transform:translateY(-800px);opacity:0;}
+}
+
+@keyframes pop{
+  from{transform:scale(0.5);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCAL MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <img id="photo" src="photo1.jpg">
+  <h1>Krish ❤️ Sara</h1>
+
+  <p>
+    To my sweetest Beby 💘<br>
+    From your Sweetest Boy Krishu
+  </p>
+
+  <p><b>Will you be my Valentine? 💖</b></p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">YES 💕</button>
+    <button id="no" onmouseover="run()">NO 😜</button>
+  </div>
+</div>
+
+<script>
+let photos=["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg"];
+let i=0;
+
+// Slideshow
+setInterval(()=>{
+  let img=document.getElementById("photo");
+  img.style.opacity=0;
+  setTimeout(()=>{
+    i=(i+1)%photos.length;
+    img.src=photos[i];
+    img.style.opacity=1;
+  },300);
+},3000);
+
+// YES button
+function yesClick(){
+  document.getElementById("bgMusic").play();
+  alert("YAY!!! ❤️🥰");
+  hearts(150);
+}
+
+// NO button runs away
+function run(){
+  let no=document.getElementById("no");
+  no.style.position="absolute";
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*80+"vh";
+}
+
+// Hearts
+function hearts(n){
+  for(let i=0;i<n;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    h.style.fontSize=Math.random()*25+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
